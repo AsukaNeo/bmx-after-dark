@@ -1,0 +1,103 @@
+<p align="center">
+  <img src="assets/bmx-after-dark-wordmark.png" alt="BMX After Dark" width="720">
+</p>
+
+<p align="center">
+  <b>A recompilation of <i>BMX XXX</i> for the original Xbox, running natively on Windows.</b>
+</p>
+
+<p align="center">
+  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-orange">
+  <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-blue">
+  <img alt="Original: Xbox" src="https://img.shields.io/badge/original-Xbox-107C10">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
+  <br>
+  <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
+</p>
+
+> [!NOTE]
+> **Beta.** Every level loads and rides at 60 fps on the GPU renderer. Expect rough edges, especially in the optional extra levels, and please [report problems](https://github.com/AsukaNeo/bmx-after-dark/issues).
+
+## About
+
+*BMX XXX* (2002) is Z-Axis's adults-only BMX game, built on the engine of *Dave Mirra Freestyle BMX 2* and *Aggressive Inline*. **BMX After Dark** turns its Xbox code into C and compiles it for a modern PC, so it runs natively, no emulator, with widescreen and higher resolutions on top. If you also own *Aggressive Inline* or *Dave Mirra Freestyle BMX 2*, their levels and music can come along too. Bring your own copies: nothing from any game is included here.
+
+## Status
+
+- ✅ The Hardcore Tour on all eight levels, menus, movies, audio, controller with rumble, keyboard
+- ✅ GPU renderer (Direct3D 11), widescreen (16:9, 16:10, 21:9) with a field of view setting
+- ✅ Free ride on any level: hold **Y** while you pick it on the level select (no clock, no challenges)
+- ✅ Every movie and special mode unlocked from the start (modes left off; each can be switched in the ini)
+- 🚧 Extra levels and music from *Aggressive Inline* and *Dave Mirra Freestyle BMX 2* (beta, below)
+- 🚧 Not yet tested by hand: saving and loading a career, the park editor, multiplayer
+- ⛔ No online play, and none planned
+
+## Extra levels and music
+
+Give the setup your own *Aggressive Inline* and *Dave Mirra Freestyle BMX 2*, and their levels join the level select after BMX XXX's own eight:
+
+- **7 from *Aggressive Inline***: Movie Lot, Industrial, Civic Center, Boardwalk, Cannery, Airfield, Tutorial (Museum and Zoo crash the game for now)
+- **10 from *Dave Mirra Freestyle BMX 2***: Woodward, Airport, Cloverleaf, Devils Peak, Galloon, Train Yard, Commercial, Greenville, Swamp Trail, Venice Beach
+- **23 songs**: both games' soundtracks, each as its own custom soundtrack
+
+They play as free rides. The levels were never designed for *BMX XXX*; they work because the three games share one engine, so expect rough spots. Their level select picture and description are placeholders for now. The same idea runs the other way in [Aggro Royale](https://github.com/AsukaNeo/aggro-royale), which brings these games' levels into *Aggressive Inline*.
+
+## What you need
+
+- *BMX XXX* for the original Xbox, **North American release** (version 1), as a disc image (`.iso`) or its files (`default.xbe` and the `media` folder)
+- Optional: *Aggressive Inline* and/or *Dave Mirra Freestyle BMX 2* for the original Xbox (North American), the same way
+- Windows 10 or 11, 64-bit, and a graphics card with Direct3D 11
+
+## Setting it up
+
+Run **`bad_setup.exe`**. If your games sit next to it, it finds them on its own; if not, point each row at the game's folder or disc image.
+
+- **BMX XXX** is the one you need. The setup checks it's the right release before copying anything. A disc image gets unpacked into a `game` folder; a folder is just used where it is.
+- **Aggressive Inline** and **Dave Mirra Freestyle BMX 2** are optional. Tick one and its levels and music are converted into the `mods` folder. Untick it and press Build again to take them out.
+
+Press **Build**, then **Play**. (For plain *BMX XXX* you can skip the setup: `bmx_after_dark.exe` asks for your copy the first time.) For scripts: `bad_setup --build --xxx <game> --ai <game> --dm2 <game>`, with `--no-ai` or `--no-dm2` to take one out.
+
+## Build it yourself
+
+You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022) with **Desktop development with C++**, [Python 3.8+](https://www.python.org/downloads/) and [Git for Windows](https://git-scm.com/download/win).
+
+1. Clone this repository, and next to it the toolkit at its supported version, with this project's patch:
+   ```bash
+   git clone --branch v0.18.0 https://github.com/sp00nznet/xboxrecomp.git
+   cd xboxrecomp && git apply ../bmx-after-dark/patches/xboxrecomp-local.patch
+   ```
+2. Put your game in `bmx-after-dark/game` (`default.xbe` and its `media` folder).
+3. In Git Bash, in `bmx-after-dark`: `./lift.sh` turns the game's code into C in `src/recomp/gen/`. It is made from your copy and never committed.
+4. `cmake -S . -B build -A x64`, then `cmake --build build --config Release`.
+5. Run `build/Release/bad_setup.exe`, then `build/Release/bmx_after_dark.exe`.
+
+`./run.sh <name>` runs the build with its log in `logs/<name>.log` and lists any crashes or missing functions it hit. `tools/debug/` holds the scripts that drive the game for tests, and `tools/levels/` the level converters in Python (the setup's are the same in C).
+
+## Controls
+
+Any Xbox-style controller works as player 1. On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, the arrow keys for the d-pad. **F10** (or Back+Start) opens the settings, **Alt+Enter** or **F11** switches between windowed and full screen, **F12** takes a screenshot.
+
+## Settings
+
+Settings are on the launcher's title card, or **F10** while you play; they are saved in `bmxafterdark.ini` next to the game. Under `[game]`:
+
+| Key | Default | |
+|---|---|---|
+| `skip_intros` | 0 | 1 skips the Z-Axis logo and the intro movie |
+| `unlock_movies` | 1 | every movie in Extras > Movies |
+| `unlock_modes` | 1 | every special mode in Extras > Special Modes, switched off |
+| `topless_rider` | 1 | the topless create-a-rider top (Rider Editor, female, Shirts > Almost Nude, change colour), switched on once |
+| `unlock_all` | 0 | every level, rider, bike and movie from a fresh career |
+
+## Thanks
+
+- [xboxrecomp](https://github.com/sp00nznet/xboxrecomp) by sp00nz and contributors, the toolkit this is built on
+- The ports this project learned from, credited in [NOTICE](NOTICE)
+
+## Support
+
+If you enjoy this, you can support the work on [Ko-fi](https://ko-fi.com/asukaneo).
+
+## Legal
+
+BMX After Dark is MIT-licensed (see [LICENSE](LICENSE)). It is an independent fan project, not affiliated with the rights holders of *BMX XXX*, *Aggressive Inline* or *Dave Mirra Freestyle BMX 2*, or with Microsoft. It contains no game code, data or music and works only with your own copies.

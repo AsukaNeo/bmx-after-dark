@@ -1,0 +1,43 @@
+/* Resources linked into the exe (CMakeLists.txt configures this file).
+ *
+ * RECOMP_OVERLAY_LOGO: the project art, shown at the left of the F10
+ * settings overlay (xboxrecomp src/video/fb_present.c).
+ * RECOMP_TITLE_CARD: the wordmark on the launcher's title card.
+ * RECOMP_TITLE_MARK: the author's mark, in a corner of the title card.
+ * RECOMP_THEME: the settings menu's colours and fonts.
+ * RECOMP_ICON: the exe's icon, also on the window and taskbar.
+ * Embedded so a packaged build needs no assets folder beside it. */
+#include <winver.h>
+
+RECOMP_ICON ICON "@BAD_ICON@"
+RECOMP_OVERLAY_LOGO RCDATA "@BAD_OVERLAY_LOGO@"
+RECOMP_TITLE_CARD RCDATA "@BAD_TITLE_CARD@"
+RECOMP_TITLE_MARK RCDATA "@BAD_TITLE_MARK@"
+RECOMP_THEME RCDATA "@BAD_THEME@"
+
+/* What Explorer shows under Properties > Details. */
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     @BAD_VERSION_RC@
+PRODUCTVERSION  @BAD_VERSION_RC@
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "AsukaNeo"
+            VALUE "FileDescription",  "BMX After Dark - BMX XXX for Windows"
+            VALUE "FileVersion",      "@BAD_VERSION@"
+            VALUE "InternalName",     "BMX After Dark"
+            VALUE "LegalCopyright",   "BMX After Dark is MIT licensed. BMX XXX belongs to its rights holders."
+            VALUE "OriginalFilename", "bmx_after_dark.exe"
+            VALUE "ProductName",      "BMX After Dark"
+            VALUE "ProductVersion",   "@BAD_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "BMX XXX",
+  "system": "Xbox",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "revision": "1",
+    "sha1": "666619b4b103b41c33f66d07ed4ee9245e2df934"
+  },
+  "project": "BMX After Dark",
+  "status": "released",
+  "targets": [
+    "Windows"
+  ],
+  "toolchain": "Xboxrecomp",
+  "approach": "Static recompilation of the XBE to C with xboxrecomp; NV2A pushbuffers drawn by a Direct3D 11 back end in widescreen (Hor+ camera), CPU rasteriser as fallback",
+  "maintainers": [
+    {
+      "name": "AsukaNeo",
+      "link": "https://github.com/AsukaNeo"
+    }
+  ],
+  "links": [
+    {
+      "label": "Download",
+      "url": "https://github.com/AsukaNeo/bmx-after-dark/releases"
+    }
+  ],
+  "tags": [
+    "beta",
+    "widescreen",
+    "mods",
+    "level-import"
+  ],
+  "help": [
+    "Saving and loading a career, the park editor and multiplayer, by hand",
+    "Level select pictures and descriptions for the imported levels",
+    "Testing on more graphics cards"
+  ],
+  "started": "2026-11-29",
+  "notes": "Beta (0.9). The Hardcore Tour on all eight levels at 60 fps on the GPU renderer, widescreen, free ride on any level (hold Y on the level select), every movie and special mode unlocked. A setup builds it from your own North American copy and, if you own them, adds 17 levels of Aggressive Inline and Dave Mirra Freestyle BMX 2 to the level select and both soundtracks. Same Z-Axis engine as Aggressive Inline (Aggro Royale)."
+}

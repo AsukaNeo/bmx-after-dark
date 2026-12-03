@@ -1,0 +1,14 @@
+; The settings menu's look, linked into the exe as RECOMP_THEME
+; (xboxrecomp src/video/fb_present.c, theme_load). White and red on
+; black, after the BMX After Dark logo (its red is #EB2922).
+accent  = #EB2922
+panel   = #0C0C0C
+side    = #000000
+select  = #3A0A0C
+text    = #D2D2D2
+dim     = #84848A
+value   = #FFFFFF
+hot     = #FF4A3C
+font    = Segoe UI
+heading = Impact
+caps    = 1
