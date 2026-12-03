@@ -34,7 +34,8 @@
     "level-import"
   ],
   "help": [
-    "Saving and loading a career, the park editor and multiplayer, by hand",
+    "Level goal screens stretched in widescreen",
+    "The park editor and multiplayer, by hand",
     "Level select pictures and descriptions for the imported levels",
     "Testing on more graphics cards"
   ],

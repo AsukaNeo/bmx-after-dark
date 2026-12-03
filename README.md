@@ -29,7 +29,9 @@
 - ✅ Free ride on any level: hold **Y** while you pick it on the level select (no clock, no challenges)
 - ✅ Every movie and special mode unlocked from the start (modes left off; each can be switched in the ini)
 - 🚧 Extra levels and music from *Aggressive Inline* and *Dave Mirra Freestyle BMX 2* (beta, below)
-- 🚧 Not yet tested by hand: saving and loading a career, the park editor, multiplayer
+- ✅ Saving and loading a career
+- 🚧 In widescreen, the level goal screens are stretched sideways
+- 🚧 Not yet tested by hand: the park editor, multiplayer
 - ⛔ No online play, and none planned
 
 ## Extra levels and music
