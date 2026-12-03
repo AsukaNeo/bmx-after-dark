@@ -9159,7 +9159,7 @@ index 0000000..c3a3285
 +#endif
 \ No newline at end of file
 diff --git a/src/kernel/nv2a_pb_exec.c b/src/kernel/nv2a_pb_exec.c
-index 57e8f8e..3b8f97a 100644
+index 57e8f8e..2279b1c 100644
 --- a/src/kernel/nv2a_pb_exec.c
 +++ b/src/kernel/nv2a_pb_exec.c
 @@ -32,12 +32,6 @@
@@ -11381,7 +11381,7 @@ index 57e8f8e..3b8f97a 100644
      xf_set_viewport();
      {
          const VertexAttr *tc = texcoord_attr();
-@@ -3423,63 +3677,1672 @@ static void raster_batch_program(void)
+@@ -3423,63 +3677,1689 @@ static void raster_batch_program(void)
                              c[0], c[1], c[2], c[3], 10);
                  }
              }
@@ -12161,6 +12161,23 @@ index 57e8f8e..3b8f97a 100644
 +    }
 +}
 +
++/* Where a HUD element counts as at an edge: its centre left of
++ * s_hud_left x width, or right of s_hud_right x width (the thirds unless a
++ * title narrows them, or sets 0 and 1: no edges). BMX XXX draws its goal
++ * lines a few words at a time, right of centre, so its words went to
++ * different sides and the lines came apart whatever the zones; it keeps its
++ * whole HUD as one 4:3 layout around the centre. */
++static float s_hud_left = 1.0f / 3.0f, s_hud_right = 2.0f / 3.0f;
++
++void xbox_Nv2aWidescreenHudSides(float left, float right)
++{
++    /* 0 and 1: no edges at all, the whole HUD squeezed around the centre. */
++    if (left >= 0.0f && left < 0.5f && right > 0.5f && right <= 1.0f) {
++        s_hud_left = left;
++        s_hud_right = right;
++    }
++}
++
 +void xbox_Nv2aWidescreenHud(float z_marker)
 +{
 +    s_hud_z = z_marker;
@@ -12203,7 +12220,7 @@ index 57e8f8e..3b8f97a 100644
 +            return;
 +        cx = (minx + maxx) * 0.5f;
 +        side = s_hud_prev_panel || s_hud_frame_panel ? 1     /* a menu */
-+             : cx < w / 3.0f ? 0 : cx > w * 2.0f / 3.0f ? 2 : 1;
++             : cx < w * s_hud_left ? 0 : cx > w * s_hud_right ? 2 : 1;
 +    }
 +    /* 4:3 inside the window's aspect: 0.75 at 16:9, 0.57 at 21:9. */
 +    k = (4.0f / 3.0f) / xbox_FramebufferWindowAspect();
@@ -13101,7 +13118,7 @@ index 57e8f8e..3b8f97a 100644
  
  static void raster_batch(void)
  {
-@@ -3487,14 +5350,118 @@ static void raster_batch(void)
+@@ -3487,14 +5367,118 @@ static void raster_batch(void)
      uint32_t before = s_gpu.tris_drawn;
      int textured = 0;
  
@@ -13225,7 +13242,7 @@ index 57e8f8e..3b8f97a 100644
          return;
      }
  
-@@ -3513,6 +5480,7 @@ static void raster_batch(void)
+@@ -3513,6 +5497,7 @@ static void raster_batch(void)
          }
      }
  
@@ -13233,7 +13250,7 @@ index 57e8f8e..3b8f97a 100644
      switch (s_gpu.prim) {
      case NV_PRIM_TRIANGLES:
          for (i = 0; i + 2 < s_gpu.idx_count; i += 3)
-@@ -3520,14 +5488,9 @@ static void raster_batch(void)
+@@ -3520,14 +5505,9 @@ static void raster_batch(void)
                             vertex_color(s_gpu.idx[i]));
          break;
      case NV_PRIM_TRIANGLE_STRIP:
@@ -13251,7 +13268,7 @@ index 57e8f8e..3b8f97a 100644
          break;
      case NV_PRIM_TRIANGLE_FAN:
      case NV_PRIM_POLYGON:
-@@ -3557,8 +5520,24 @@ static void raster_batch(void)
+@@ -3557,8 +5537,24 @@ static void raster_batch(void)
                             vertex_color(s_gpu.idx[i]));
          }
          break;
@@ -13277,7 +13294,7 @@ index 57e8f8e..3b8f97a 100644
      }
      if (backend_draws())
          backend_flush(textured);
-@@ -3606,16 +5585,31 @@ static void frame_trace_flip(void)
+@@ -3606,16 +5602,31 @@ static void frame_trace_flip(void)
              s_ftrace = 0;
          return;
      }
@@ -13309,7 +13326,7 @@ index 57e8f8e..3b8f97a 100644
          s_ftrace = 2;
          fprintf(stderr, "[FTRACE] frame begins (flip %u)\n", s_gpu.flips);
      }
-@@ -3667,6 +5661,26 @@ static void draw_primitive(void)
+@@ -3667,6 +5678,26 @@ static void draw_primitive(void)
                      s_gpu.depth_test, s_gpu.depth_func, s_gpu.depth_mask,
                      s_gpu.tris_drawn - t0,
                      (unsigned long long)(s_gpu.pixels - p0));
@@ -13336,7 +13353,7 @@ index 57e8f8e..3b8f97a 100644
              if ((s_gpu.xf_mode & 3) == 2 && s_xf)
                  fprintf(stderr, "[FTRACE]     v0 %g %g %g %g  v1 %g %g  v2 %g %g%c",
                          s_xf[0].pos[0], s_xf[0].pos[1], s_xf[0].pos[2],
-@@ -4011,6 +6025,65 @@ static int imm_vertex_method(uint32_t method, uint32_t param)
+@@ -4011,6 +6042,65 @@ static int imm_vertex_method(uint32_t method, uint32_t param)
      }
      return 0;
  }
@@ -13402,7 +13419,7 @@ index 57e8f8e..3b8f97a 100644
  /* The texture stage registers, all four stages. Stage i's registers are
   * 0x1B00 + 0x40*i onwards; only stage 0 used to be decoded, which was
   * enough for menus drawn one texture at a time and not for a 3D frame that
-@@ -4030,7 +6103,6 @@ static void tex_stage_method(uint32_t method, uint32_t param)
+@@ -4030,7 +6120,6 @@ static void tex_stage_method(uint32_t method, uint32_t param)
      case NV097_SET_TEXTURE_FORMAT:
          t->color = (param >> 8) & 0xFF;
          t->cube = (param >> 2) & 1;
@@ -13410,7 +13427,7 @@ index 57e8f8e..3b8f97a 100644
          t->levels = (param >> 16) & 0xF;
          /* A swizzled texture carries its own dimensions here, as log2 in
           * BASE_SIZE_U/V. It has to: IMAGE_RECT describes a linear image, and
-@@ -4039,14 +6111,16 @@ static void tex_stage_method(uint32_t method, uint32_t param)
+@@ -4039,14 +6128,16 @@ static void tex_stage_method(uint32_t method, uint32_t param)
              t->width  = 1u << ((param >> 20) & 0xF);
              t->height = 1u << ((param >> 24) & 0xF);
          }
@@ -13429,7 +13446,7 @@ index 57e8f8e..3b8f97a 100644
          t->addr_u =  param        & 0xF;
          t->addr_v = (param >>  8) & 0xF;
          break;
-@@ -4060,135 +6134,20 @@ static void tex_stage_method(uint32_t method, uint32_t param)
+@@ -4060,135 +6151,20 @@ static void tex_stage_method(uint32_t method, uint32_t param)
      case 0x1B14:                                  /* SET_TEXTURE_FILTER */
          t->filter = param;
          break;
@@ -13569,7 +13586,7 @@ index 57e8f8e..3b8f97a 100644
      /* BACK_END_WRITE_SEMAPHORE_RELEASE. The title's pointer already names the
       * semaphore word; SET_SEMAPHORE_OFFSET is not added (in X-Men Legends it
       * held 0xFF000000 at times, which put the write outside guest memory). */
-@@ -4197,8 +6156,8 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4197,8 +6173,8 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
          *(volatile uint32_t *)(mem + s_sem_va) = param;
          return;
      }
@@ -13580,7 +13597,7 @@ index 57e8f8e..3b8f97a 100644
          s_gpu.aa_sx = s_gpu.aa_sy = 1.0f;
          /* Stencil state as the hardware resets it: GL_ALWAYS, masks 0xFF,
           * GL_KEEP, until the title says otherwise. */
-@@ -4241,6 +6200,15 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4241,6 +6217,15 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
                      subch, method, param);
      }
  
@@ -13596,7 +13613,7 @@ index 57e8f8e..3b8f97a 100644
      if (s_ftrace == 2) {
          /* RECOMP_FRAME_TRACE_METHODS: every method of the traced frame,
           * less the bulk (vertex data, program and constant uploads). */
-@@ -4297,6 +6265,17 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4297,6 +6282,17 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
          *r = param;
          return;
      }
@@ -13614,7 +13631,7 @@ index 57e8f8e..3b8f97a 100644
      if (subch != 0) {                      /* 3D class lives on subchannel 0 */
          note_unhandled(method, param);
          return;
-@@ -4313,14 +6292,27 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4313,14 +6309,27 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
      case NV097_SET_SURFACE_FORMAT:
          s_gpu.format = param;
          surface_apply_clip();
@@ -13650,7 +13667,7 @@ index 57e8f8e..3b8f97a 100644
          break;
      case NV097_SET_SURFACE_PITCH:
          s_gpu.pitch = param & 0xFFFF;      /* colour pitch; zeta is the top half */
-@@ -4332,6 +6324,7 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4332,6 +6341,7 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
          break;
      case NV097_SET_COLOR_CLEAR_VALUE:
          s_gpu.clear_color = param;
@@ -13658,7 +13675,7 @@ index 57e8f8e..3b8f97a 100644
          break;
      case NV097_SET_BLEND_ENABLE:
          s_gpu.blend_enable = param;
-@@ -4381,9 +6374,31 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4381,9 +6391,31 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
          uint8_t *mem = (uint8_t *)xbox_GetMemoryOffset();
          uint32_t at = dma_resolve(param & 0x00FFFFFFu);
          uint64_t stamp = (uint64_t)s_gpu.reports++ * 1000u;
@@ -13690,7 +13707,7 @@ index 57e8f8e..3b8f97a 100644
          break;
      }
      case NV097_SET_BLEND_COLOR:
-@@ -4400,7 +6415,36 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4400,7 +6432,36 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
              fprintf(stderr, "[FTRACE] clear %X surf %08X %ux%u colour %08X%c",
                      param, s_gpu.color_offset, s_gpu.clip_w, s_gpu.clip_h,
                      s_gpu.clear_color, 10);
@@ -13727,7 +13744,7 @@ index 57e8f8e..3b8f97a 100644
          if (param & 0x01)                         /* Z */
              zbuf_clear();
          break;
-@@ -4415,6 +6459,7 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4415,6 +6476,7 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
              /* Three ways a batch can have arrived, and only one is in use at
               * a time: vertices completed by SET_VERTEX4F, a payload written
               * with INLINE_ARRAY, or indices into the title's own arrays. */
@@ -13735,7 +13752,7 @@ index 57e8f8e..3b8f97a 100644
              if (s_gpu.imm_count)
                  draw_immediate();
              else if (s_gpu.inline_count)
-@@ -4456,6 +6501,11 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4456,6 +6518,11 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
  
      case NV097_ARRAY_ELEMENT16:
          /* Two 16-bit indices per parameter word. */
@@ -13747,7 +13764,7 @@ index 57e8f8e..3b8f97a 100644
          if (s_gpu.prim && s_gpu.idx_count + 2 <= NV_MAX_INDICES) {
              s_gpu.idx[s_gpu.idx_count++] = (uint16_t)(param & 0xFFFF);
              s_gpu.idx[s_gpu.idx_count++] = (uint16_t)(param >> 16);
-@@ -4466,18 +6516,6 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4466,18 +6533,6 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
          if (s_gpu.prim && s_gpu.idx_count < NV_MAX_INDICES)
              s_gpu.idx[s_gpu.idx_count++] = param;
          break;
@@ -13766,7 +13783,7 @@ index 57e8f8e..3b8f97a 100644
  
      case NV097_SET_FLIP_READ:
          if (s_ftrace == 2)
-@@ -4500,31 +6538,43 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4500,31 +6555,43 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
                           ? (s_gpu.flip_write + 1) % s_gpu.flip_modulo
                           : s_gpu.flip_write + 1;
          s_gpu.flips++;
@@ -13826,7 +13843,7 @@ index 57e8f8e..3b8f97a 100644
          /* Hand the window a copy of the frame just finished.
           *
           * The buffer the title has finished is the one the last batch drew
-@@ -4546,6 +6596,8 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4546,6 +6613,8 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
              uint32_t pitch = s_gpu.drawn_offset ? s_gpu.drawn_pitch
                                                  : s_gpu.pitch;
              if (done) {
@@ -13835,7 +13852,7 @@ index 57e8f8e..3b8f97a 100644
                  xbox_FramebufferWindowSet(dma_resolve(done), pitch);
                  xbox_FramebufferWindowSetAA(s_gpu.aa_sy > 1.5f ? 2 : 1);
                  xbox_FramebufferWindowPresent(dma_resolve(done), pitch);
-@@ -4575,6 +6627,9 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4575,6 +6644,9 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
          s_gpu.drawn_stale = 1;
          if (s_backend && s_backend->flip)
              s_backend->flip();
@@ -13845,7 +13862,7 @@ index 57e8f8e..3b8f97a 100644
  
          if (verbose) {
              static unsigned n;
-@@ -4584,21 +6639,8 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4584,21 +6656,8 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
                  fflush(stderr);
              }
          }
@@ -13868,7 +13885,7 @@ index 57e8f8e..3b8f97a 100644
  
      /* Vertex programs and their constants: forwarded as they arrive. */
      case 0x1E94:                                  /* TRANSFORM_EXECUTION_MODE */
-@@ -4632,7 +6674,10 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4632,7 +6691,10 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
      case 0x0354: s_gpu.depth_func = param; break; /* DEPTH_FUNC */
      case 0x035C: s_gpu.depth_mask = param; break; /* DEPTH_MASK */
      case 0x0214: s_gpu.zeta_offset = param; break;/* SURFACE_ZETA_OFFSET */
@@ -13880,7 +13897,7 @@ index 57e8f8e..3b8f97a 100644
  
      default:
          if (method >= 0x0260 && method < 0x0280) {         /* ALPHA_ICW(i) */
-@@ -4664,25 +6709,60 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
+@@ -4664,25 +6726,60 @@ void nv2a_pb_exec_method(uint32_t subch, uint32_t method, uint32_t param)
           * them -- so they are constants that happen to arrive by method.
           * Dropped, every vertex program put its whole batch at the origin:
           * no 3D anywhere, and a black car on the garage screen. */
@@ -13954,7 +13971,7 @@ index 57e8f8e..3b8f97a 100644
              break;
          }
          if (method >= 0x0B00 && method < 0x0B80) {    /* TRANSFORM_PROGRAM(i) */
-@@ -4899,7 +6979,7 @@ void nv2a_pb_exec_report(void)
+@@ -4899,7 +6996,7 @@ void nv2a_pb_exec_report(void)
          last_flips = s_gpu.flips;
          last_ms = now;
      }
@@ -13963,7 +13980,7 @@ index 57e8f8e..3b8f97a 100644
      fprintf(stderr, "[GPU] surface 0x%08X pitch %u clip %ux%u+%u+%u"
                      " clears %u | %u unhandled methods (%d distinct)\n",
              s_gpu.color_offset, s_gpu.pitch, s_gpu.clip_w, s_gpu.clip_h,
-@@ -5015,3 +7095,24 @@ void nv2a_pb_exec_report(void)
+@@ -5015,3 +7112,24 @@ void nv2a_pb_exec_report(void)
          s_unhandled_slot[(s_unhandled[i].method & 0x1FFC) / 4] = (uint16_t)(i + 1);
      fflush(stderr);
  }

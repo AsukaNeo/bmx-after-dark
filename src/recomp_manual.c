@@ -679,7 +679,13 @@ void bad_manual_init(void)
         /* Screen-space 2D (HUD, menus) carries this z on every vertex, as
          * in Aggressive Inline: squeezed to the side when widescreen. */
         extern void xbox_Nv2aWidescreenHud(float z_marker);
+        extern void xbox_Nv2aWidescreenHudSides(float left, float right);
         xbox_Nv2aWidescreenHud(1.52596e6f);
+        /* No edges: the whole HUD stays one 4:3 layout around the centre.
+         * The goal text is drawn a few words at a time right of centre, so
+         * pulling elements to the nearest edge tore its lines apart (with
+         * the thirds, and with the outer fifths too). */
+        xbox_Nv2aWidescreenHudSides(0.0f, 1.0f);
     }
     s_unlock_all = env_is_1("BAD_UNLOCK_ALL");
     s_unlock_movies = env_is_1("BAD_UNLOCK_MOVIES");
