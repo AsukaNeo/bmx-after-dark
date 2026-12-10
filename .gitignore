@@ -13,6 +13,8 @@ texdump/
 *.bik
 *.log
 prof*.txt
+# the emulated hard disk the game saves to (made at first run)
+data/
 # build output
 build/
 build-*/

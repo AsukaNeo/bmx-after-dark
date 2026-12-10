@@ -77,7 +77,7 @@ You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com
 
 ## Controls
 
-Any Xbox-style controller works as player 1. On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, the arrow keys for the d-pad. **F10** (or Back+Start) opens the settings, **Alt+Enter** or **F11** switches between windowed and full screen, **F12** takes a screenshot.
+Any Xbox-style controller works as player 1, and so do the DualShock 4 and DualSense, by USB or Bluetooth, with rumble (the settings' Controls tab has the PlayStation pad switch, and the System tab a master volume). On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, the arrow keys for the d-pad. **F10** (or Back+Start) opens the settings, **Alt+Enter** or **F11** switches between windowed and full screen, **F12** takes a screenshot.
 
 ## Settings
 
