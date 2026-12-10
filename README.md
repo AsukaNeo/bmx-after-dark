@@ -65,7 +65,7 @@ You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com
 
 1. Clone this repository, and next to it the toolkit at its supported version, with this project's patch:
    ```bash
-   git clone --branch v0.18.0 https://github.com/sp00nznet/xboxrecomp.git
+   git clone --branch v0.19.0 https://github.com/sp00nznet/xboxrecomp.git
    cd xboxrecomp && git apply ../bmx-after-dark/patches/xboxrecomp-local.patch
    ```
 2. Put your game in `bmx-after-dark/game` (`default.xbe` and its `media` folder).
