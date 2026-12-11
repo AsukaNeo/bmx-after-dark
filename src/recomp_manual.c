@@ -694,3 +694,63 @@ void bad_manual_init(void)
     if (s_unlock_all || s_unlock_movies || s_topless || s_unlock_modes || imported_count() > 0)
         CreateThread(NULL, 0, unlock_thread, NULL, 0, NULL);
 }
+
+/* Music probe (BAD_MUSIC_TRACE=1): sub_000C7950 starts song eax of
+ * soundtrack cx. The soundtrack table is 0x26CC38, 72 bytes a soundtrack;
+ * +4 points to its song list, whose +0x30 holds 0x54-byte song entries.
+ * An entry with +4 == 0 and +0xC != 0 is a custom-soundtrack song, opened
+ * by XOpenSoundtrackSong (sub_001220B9) with the id at +0x10. */
+extern void sub_000C7950_gen(void);
+void sub_000C7950(void)
+{
+    static int on = -1;
+    if (on < 0) {
+        const char *v = getenv("BAD_MUSIC_TRACE");
+        on = v && *v == '1';
+    }
+    if (on) {
+        uint32_t st = g_ecx & 0xFFFF, list = MEM32(st * 72 + 0x26CC3C);
+        uint32_t ent = list ? g_eax * 0x54 + MEM32(list + 0x30) : 0;
+        fprintf(stderr, "[MUSIC] cur %u play song %u of soundtrack %u: list %08X entry %08X"
+                " +4 %08X +C %08X +10 %08X name '%.32s'\n", MEM32(0x287034) ? (unsigned)MEM16(MEM32(0x287034) + 4) : 0xFFFFu, g_eax, st, list, ent,
+                ent ? MEM32(ent + 4) : 0, ent ? MEM32(ent + 0xC) : 0,
+                ent ? MEM32(ent + 0x10) : 0, ent ? (const char *)XBOX_PTR(ent + 0x14) : "");
+    }
+    sub_000C7950_gen();
+}
+
+/* sub_000C9050: the bank for a soundtrack pick (edx in), stored at
+ * 0x287034 by the soundtrack message in sub_00019B80. Probe only. */
+extern void sub_000C9050_gen(void);
+void sub_000C9050(void)
+{
+    uint32_t in_edx = g_edx, in_eax = g_eax, in_ecx = g_ecx;
+    sub_000C9050_gen();
+    if (getenv("BAD_MUSIC_TRACE"))
+        fprintf(stderr, "[MUSIC] bank lookup eax %08X ecx %08X edx %08X -> %08X (bank %u)\n",
+                in_eax, in_ecx, in_edx, g_eax, g_eax ? (unsigned)MEM16(g_eax + 4) : 0xFFFFu);
+}
+
+/* sub_00018E60: the music manager's tick. Probe only: its state when it
+ * changes (0x21E530/534 state, 0x21E55E and 0x228154 song bytes,
+ * 0x287050 busy, 0x287048 countdown). */
+extern void sub_00018E60_gen(void);
+void sub_00018E60(void)
+{
+    static int on = -1;
+    static uint32_t last[6];
+    if (on < 0) {
+        const char *v = getenv("BAD_MUSIC_TRACE");
+        on = v && *v == '1';
+    }
+    if (on) {
+        uint32_t now[6] = { MEM32(0x21E530), MEM32(0x21E534), MEM8(0x21E55E), MEM8(0x228154),
+                            MEM32(0x287050), MEM32(0x287040) ? MEM8(MEM32(0x287040) + 2) : 0xFFu };
+        if (memcmp(now, last, sizeof now)) {
+            fprintf(stderr, "[MUSIC] tick state %u/%u next %u cur %u busy %08X sub %u\n",
+                    now[0], now[1], now[2], now[3], now[4], now[5]);
+            memcpy(last, now, sizeof now);
+        }
+    }
+    sub_00018E60_gen();
+}
