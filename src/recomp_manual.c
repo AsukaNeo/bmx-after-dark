@@ -694,3 +694,33 @@ void bad_manual_init(void)
     if (s_unlock_all || s_unlock_movies || s_topless || s_unlock_modes || imported_count() > 0)
         CreateThread(NULL, 0, unlock_thread, NULL, 0, NULL);
 }
+
+/* [olist] The object list (head 0x26170C, tail 0x261710) is built from a
+ * pool of 512 20-byte nodes at 0x265D30: next, prev, the object, two more.
+ * sub_000BC770 adds an object at the tail, taking the first node whose
+ * object is 0; sub_000BCA30 removes one by zeroing its node's object and
+ * never unlinks it (the list is only cleared with the level). So a removed
+ * node still in the list can be taken again and appended a second time:
+ * after the last-added object is removed, the next add links the tail to
+ * itself, and the next walk of the list (sub_000BCD50, every frame) never
+ * ends. Imported Civic Center (AI) does this while loading and froze on
+ * the loading screen. Removed nodes still in the list are hidden from the
+ * pool search, so an add always takes a node that isn't linked. */
+#define OLIST_HEAD   0x26170Cu
+#define OLIST_POOL   0x265D30u
+#define OLIST_NODES  512
+extern void sub_000BC770_gen(void);
+void sub_000BC770(void)
+{
+    uint32_t hidden[OLIST_NODES];
+    int n = 0, steps = 0;
+    uint32_t p;
+    for (p = MEM32(OLIST_HEAD); p && steps < OLIST_NODES; p = MEM32(p), steps++)
+        if (p >= OLIST_POOL && p < OLIST_POOL + OLIST_NODES * 20 && MEM32(p + 8) == 0) {
+            MEM32(p + 8) = 1;           /* not free: still in the list */
+            hidden[n++] = p;
+        }
+    sub_000BC770_gen();
+    while (n)
+        MEM32(hidden[--n] + 8) = 0;
+}
