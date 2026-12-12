@@ -11,8 +11,13 @@
   <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-blue">
   <img alt="Original: Xbox" src="https://img.shields.io/badge/original-Xbox-107C10">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
-  <br>
-  <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/AsukaNeo/bmx-after-dark/releases/latest"><b>Download</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/bmx-after-dark/issues">Report a bug</a>
+  &nbsp;·&nbsp; <a href="#more-ports">More ports</a>
+  &nbsp;·&nbsp; <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
 </p>
 
 > [!NOTE]
@@ -90,6 +95,23 @@ Settings are on the launcher's title card, or **F10** while you play; they are s
 | `unlock_modes` | 1 | every special mode in Extras > Special Modes, switched off |
 | `topless_rider` | 1 | the topless create-a-rider top (Rider Editor, female, Shirts > Almost Nude, change colour), switched on once |
 | `unlock_all` | 0 | every level, rider, bike and movie from a fresh career |
+
+## More ports
+
+The other Xbox games I've recompiled to run natively on Windows. Each one
+needs your own copy of the game.
+
+| Port | Plays |
+|---|---|
+| [Exonerated](https://github.com/AsukaNeo/Exonerated) | *Deathrow* |
+| [Aggro Royale](https://github.com/AsukaNeo/aggro-royale) | *Aggressive Inline* |
+| [Famous Biker 2](https://github.com/AsukaNeo/famous-biker-2) | *Dave Mirra Freestyle BMX 2* |
+| [AgesGT Offline](https://github.com/AsukaNeo/agesgt-offline) | *Sega GT Online* |
+| [Titanium Legion](https://github.com/AsukaNeo/titanium-legion) | *Steel Battalion* (pre-alpha, not playable yet) |
+
+All of them, new ones included, are listed at
+[github.com/AsukaNeo](https://github.com/AsukaNeo). In the game,
+**Settings > About** has the same links.
 
 ## Thanks
 
