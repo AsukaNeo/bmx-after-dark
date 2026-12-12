@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AsukaNeo/bmx-after-dark/releases/latest"><b>Download</b></a>
+  <a href="https://github.com/AsukaNeo/bmx-after-dark/releases"><b>Download</b></a>
   &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/bmx-after-dark/issues">Report a bug</a>
   &nbsp;·&nbsp; <a href="#more-ports">More ports</a>
   &nbsp;·&nbsp; <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
