@@ -14,6 +14,11 @@
 </p>
 
 <p align="center">
+  <a href="https://decompbuddy.com/games/bmx-xxx-bmx-after-dark-xbox"><img alt="Listed on Decomp Buddy" src="https://decompbuddy.com/badge.svg"></a>
+  <a href="https://decompbuddy.com/games/bmx-xxx-bmx-after-dark-xbox?install"><img alt="Install With Decomp Buddy" src="https://decompbuddy.com/install-button.svg"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/AsukaNeo/bmx-after-dark/releases"><b>Download</b></a>
   &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/bmx-after-dark/issues">Report a bug</a>
   &nbsp;·&nbsp; <a href="#more-ports">More ports</a>

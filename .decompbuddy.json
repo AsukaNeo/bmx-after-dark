@@ -1,0 +1,5 @@
+{
+  "title": "BMX XXX (BMX After Dark)",
+  "description": "BMX After Dark is BMX XXX for the original Xbox, recompiled to run natively on Windows: no emulator. The Hardcore Tour plays on all eight levels at 60 fps, with Vulkan or Direct3D 11 rendering, high resolutions, SMAA and FSR 1, RetroArch shaders and controller or keyboard. If you own Aggressive Inline or Dave Mirra Freestyle BMX 2 too, their levels can be imported as extra levels.",
+  "install_notes": "Needs your own BMX XXX for the original Xbox, the North American release (version 1), as a disc image (.iso) or its files (default.xbe and the media folder). Unzip the release anywhere outside Program Files and run bad_setup.exe: it finds games sitting next to it, or point each row at a folder or disc image. Aggressive Inline and Dave Mirra Freestyle BMX 2 are optional, for the extra levels. Press Build, then Play. To play plain BMX XXX only, start bmx_after_dark.exe and choose your copy when it asks. Needs 64-bit Windows 10 or 11 and a graphics card with Vulkan 1.3 or Direct3D 11."
+}
