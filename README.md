@@ -129,6 +129,10 @@ All of them, new ones included, are listed at
 
 If you enjoy this, you can support the work on [Ko-fi](https://ko-fi.com/asukaneo).
 
+## AI assistance
+
+AI (**Claude Opus 5.5**) was used as a development assistant for the intensely time-consuming recompilation work, to make this project a reality sooner. Human-made decompilation projects are the gold standard. View the use of AI in this project in whatever way feels most appropriate to you.
+
 ## Legal
 
 BMX After Dark is MIT-licensed (see [LICENSE](LICENSE)). It is an independent fan project, not affiliated with the rights holders of *BMX XXX*, *Aggressive Inline* or *Dave Mirra Freestyle BMX 2*, or with Microsoft. It contains no game code, data or music and works only with your own copies.
