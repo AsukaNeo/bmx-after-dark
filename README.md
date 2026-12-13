@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-orange">
+  <img alt="Version: 1.0" src="https://img.shields.io/badge/version-1.0-brightgreen">
   <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-blue">
   <img alt="Original: Xbox" src="https://img.shields.io/badge/original-Xbox-107C10">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
@@ -21,7 +21,7 @@
 </p>
 
 > [!NOTE]
-> **Beta.** Every level loads and rides at 60 fps on the GPU renderer. Expect rough edges, especially in the optional extra levels, and please [report problems](https://github.com/AsukaNeo/bmx-after-dark/issues).
+> **Version 1.0.** Every level loads and rides at 60 fps on the GPU renderer. The optional extra levels are still in beta. If you hit something, please [report problems](https://github.com/AsukaNeo/bmx-after-dark/issues).
 
 ## About
 
@@ -30,7 +30,9 @@
 ## Status
 
 - ✅ The Hardcore Tour on all eight levels, menus, movies, audio, controller with rumble, keyboard
-- ✅ GPU renderer (Direct3D 11), widescreen (16:9, 16:10, 21:9) with a field of view setting
+- ✅ GPU renderer (Vulkan by default, Direct3D 11 as the fallback) at up to 8x the Xbox resolution, widescreen (16:9, 16:10, 21:9) with a field of view setting
+- ✅ SMAA or FXAA, AMD FSR 1, HUD and menu upscaling, brightness, RetroArch shaders, frame generation
+- ✅ The settings menu shared by every AsukaNeo port, with prompts for Xbox and PlayStation pads or the keyboard
 - ✅ Free ride on any level: hold **Y** while you pick it on the level select (no clock, no challenges)
 - ✅ Every movie and special mode unlocked from the start (modes left off; each can be switched in the ini)
 - 🚧 Extra levels and music from *Aggressive Inline* and *Dave Mirra Freestyle BMX 2* (beta, below)
@@ -53,7 +55,7 @@ They play as free rides. The levels were never designed for *BMX XXX*; they work
 
 - *BMX XXX* for the original Xbox, **North American release** (version 1), as a disc image (`.iso`) or its files (`default.xbe` and the `media` folder)
 - Optional: *Aggressive Inline* and/or *Dave Mirra Freestyle BMX 2* for the original Xbox (North American), the same way
-- Windows 10 or 11, 64-bit, and a graphics card with Direct3D 11
+- Windows 10 or 11, 64-bit, and a graphics card with Vulkan 1.3 or Direct3D 11
 
 ## Setting it up
 

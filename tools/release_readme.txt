@@ -55,14 +55,19 @@ WHAT'S DIFFERENT FROM THE XBOX
 
 SETTINGS
   Settings on the title card, or F10 (Back+Start on the pad) while you play.
-  Four tabs: Display, Graphics, Controls and System. Switch them with Q/E,
-  Tab or the bumpers. The line under the list explains each setting.
+  Six tabs down the left: Display, Graphics, Controls, Mods, System and
+  About. Switch them with Q/E, Tab or the bumpers. The column on the right
+  explains the selected setting.
   - Display mode: Windowed, Borderless or Fullscreen, on the monitor you
     choose. Fullscreen uses the resolution you pick.
   - The game draws on your graphics card at twice the Xbox's resolution, in
     widescreen (16:9, 16:10 or 21:9, with a field of view setting). Frame
-    generation adds frames up to your display's refresh rate. If the picture
-    is wrong on your graphics card, choose Renderer: Software.
+    generation adds frames up to your display's refresh rate. It uses
+    Vulkan, and Direct3D 11 if Vulkan won't start. If the picture is wrong
+    on your graphics card, choose Renderer: GPU (Direct3D 11), or Software.
+  - Graphics also has anti-aliasing (SMAA or FXAA), AMD FSR 1 as a window
+    filter, HUD and menu upscaling for high render resolutions, Brightness
+    and RetroArch shaders.
   - Pause in background (off by default).
 
 CONTROLS

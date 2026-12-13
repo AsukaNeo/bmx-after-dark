@@ -1,0 +1,46 @@
+# Changelog
+
+What changed in each download. The [Releases](https://github.com/AsukaNeo/bmx-after-dark/releases)
+page has the zips.
+
+## 1.0.0
+
+- **Vulkan is the new default renderer.** It needs a little less of the CPU
+  and GPU than Direct3D 11, which helps on lower-spec PCs. Direct3D 11 is
+  still under Settings > Graphics > Renderer (`renderer=gpu` in the ini), and
+  the game falls back to it if Vulkan won't start. An ini that already says
+  `renderer=gpu` keeps Direct3D 11.
+- **New menus.** The title screen is a row of buttons under the logo, and the
+  settings are a sidebar of categories with a description of the selected
+  setting beside it. Switches and sliders show their state at a glance, and
+  the button prompts follow what you're holding: Xbox, PlayStation or the
+  keyboard. All of AsukaNeo's ports now share this layout. The About tab
+  links the other ports and the Ko-fi page.
+- **PlayStation controllers.** A DualShock 4 or DualSense works on its own,
+  by USB or Bluetooth, with rumble. "PlayStation pads" on the Controls tab is
+  Auto by default: it ignores them while an Xbox pad is connected.
+- **Master volume** on the System tab.
+- **SMAA and FSR 1.** Anti-aliasing (Graphics tab) offers SMAA beside FXAA,
+  and the window filter adds AMD's FSR 1 upscaler.
+- **Render scale up to 8x** the Xbox resolution.
+- **Sharper HUD and menus at high resolutions.** HUD and menu upscaling
+  (Graphics tab) redraws the game's 2D art 2x or 4x larger with Super-xBR.
+- **Brightness** on the Graphics tab, 50% to 150%.
+- **Fewer first-time stutters.** Compiled shaders are kept in a
+  `shadercache` folder, so an effect no longer hitches the first time it
+  appears in later sessions.
+- **Smoother frame generation**, with sharper edges and a steadier HUD.
+- **Widescreen HUD** drawn as one centred 4:3 layout; goal text is no longer
+  torn.
+- **Extra levels:** imported Civic Center no longer freezes on the loading
+  screen, and Dave Mirra 2's levels read their stage flags right and draw
+  their decals blended.
+- **Toolkit moved to xboxrecomp v0.19.0**, plus four fixes to how the game's
+  code is translated (from apexJCL's fork), a guard against a rare sound
+  freeze, and 16-bit surfaces cleared to the right colour.
+
+## 0.9.0-beta (2026-12-03)
+
+The first public build: the Hardcore Tour on all eight levels, widescreen,
+free ride on any level, every movie and special mode unlocked, and optional
+levels and music from *Aggressive Inline* and *Dave Mirra Freestyle BMX 2*.

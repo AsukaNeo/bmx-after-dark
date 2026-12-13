@@ -14,7 +14,7 @@
     "Windows"
   ],
   "toolchain": "Xboxrecomp",
-  "approach": "Static recompilation of the XBE to C with xboxrecomp; NV2A pushbuffers drawn by a Direct3D 11 back end in widescreen (Hor+ camera), CPU rasteriser as fallback",
+  "approach": "Static recompilation of the XBE to C with xboxrecomp; NV2A pushbuffers drawn by a Vulkan back end (Direct3D 11 as the fallback) in widescreen (Hor+ camera), CPU rasteriser as a last resort",
   "maintainers": [
     {
       "name": "AsukaNeo",
@@ -28,7 +28,6 @@
     }
   ],
   "tags": [
-    "beta",
     "widescreen",
     "mods",
     "level-import"
@@ -40,5 +39,5 @@
     "Testing on more graphics cards"
   ],
   "started": "2026-11-29",
-  "notes": "Beta (0.9). The Hardcore Tour on all eight levels at 60 fps on the GPU renderer, widescreen, free ride on any level (hold Y on the level select), every movie and special mode unlocked. A setup builds it from your own North American copy and, if you own them, adds 17 levels of Aggressive Inline and Dave Mirra Freestyle BMX 2 to the level select and both soundtracks. Same Z-Axis engine as Aggressive Inline (Aggro Royale)."
+  "notes": "Version 1.0. The Hardcore Tour on all eight levels at 60 fps on the GPU renderer, widescreen, free ride on any level (hold Y on the level select), every movie and special mode unlocked. A setup builds it from your own North American copy and, if you own them, adds 17 levels of Aggressive Inline and Dave Mirra Freestyle BMX 2 to the level select and both soundtracks. Same Z-Axis engine as Aggressive Inline (Aggro Royale)."
 }
