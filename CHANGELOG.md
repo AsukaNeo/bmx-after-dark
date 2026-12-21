@@ -3,7 +3,7 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/bmx-after-dark/releases)
 page has the zips.
 
-## Unreleased
+## 1.0.1
 
 - **No more black screen after Movie Lot.** Going back to the level select
   from Movie Lot (Aggressive Inline) froze on a black screen
@@ -14,6 +14,10 @@ page has the zips.
   starts hasn't come back in testing since, but its cause wasn't pinned down.
 - **Museum and Zoo** from Aggressive Inline now work, so the setup adds
   them too: run it again to get them. That makes 19 imported levels.
+- **About tab** lists AsukaNeo's newer ports, IronWing (GunValkyrie) and
+  Swords to a Gunfight 2 (Unreal Championship 2).
+- If the game ever restarts itself, the waiting copy no longer stays behind
+  holding memory (a fix from Famous Biker 2).
 
 ## 1.0.0
 
