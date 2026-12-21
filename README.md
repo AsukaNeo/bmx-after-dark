@@ -50,7 +50,7 @@
 
 Give the setup your own *Aggressive Inline* and *Dave Mirra Freestyle BMX 2*, and their levels join the level select after BMX XXX's own eight:
 
-- **7 from *Aggressive Inline***: Movie Lot, Industrial, Civic Center, Boardwalk, Cannery, Airfield, Tutorial (Museum and Zoo crash the game for now)
+- **9 from *Aggressive Inline***: Movie Lot, Industrial, Civic Center, Boardwalk, Cannery, Airfield, Tutorial, Museum, Zoo
 - **10 from *Dave Mirra Freestyle BMX 2***: Woodward, Airport, Cloverleaf, Devils Peak, Galloon, Train Yard, Commercial, Greenville, Swamp Trail, Venice Beach
 - **23 songs**: both games' soundtracks, each as its own custom soundtrack
 

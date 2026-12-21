@@ -18,12 +18,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LEVELS = [
     ('ai', 'MOVIE', 'AI_MOVIE', 'MOVIE LOT (AI)'),
     ('ai', 'INDUST', 'AI_INDUST', 'INDUSTRIAL (AI)'),
-    # Museum and Zoo crash BMX XXX while loading; left out (src/setup/setup.c).
     ('ai', 'CIVIC', 'AI_CIVIC', 'CIVIC CENTER (AI)'),
     ('ai', 'BRDWLK', 'AI_BRDWLK', 'BOARDWALK (AI)'),
     ('ai', 'CANNERY', 'AI_CANNERY', 'CANNERY (AI)'),
     ('ai', 'HANGER', 'AI_HANGER', 'AIRFIELD (AI)'),
     ('ai', 'TUT', 'AI_TUT', 'TUTORIAL (AI)'),
+    ('ai', 'MUSEUM', 'AI_MUSEUM', 'MUSEUM (AI)'),
+    ('ai', 'ZOO', 'AI_ZOO', 'ZOO (AI)'),
     ('dm2', 'WOODWARD', 'DM2_WOODWARD', 'WOODWARD (BMX 2)'),
     ('dm2', 'AIRPORT', 'DM2_AIRPORT', 'AIRPORT (BMX 2)'),
     ('dm2', 'CLOVERLE', 'DM2_CLOVERLE', 'CLOVERLEAF (BMX 2)'),

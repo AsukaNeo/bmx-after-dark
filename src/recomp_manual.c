@@ -724,3 +724,50 @@ void sub_000BC770(void)
     while (n)
         MEM32(hidden[--n] + 8) = 0;
 }
+
+/* [tgit] An instance's TGIT chunk (handler sub_001133B0) is kept as a blob:
+ * sub_000C26B0 allocates 0x14 header bytes plus the chunk's bytes from the
+ * size-class pools, and the instance points at it (+0x160). A script message
+ * handler (sub_0007B0B0) copies a fixed 0x41-byte block (a 64-char name) to
+ * blob data +4, so it expects at least 0x45 data bytes; BMX XXX's own levels
+ * always have that. Imported AI Movie Lot carries shorter TGITs for objects
+ * that get that message: the copy ran 5 bytes into the next block's
+ * free-list header, the pool's free list looped, and leaving the level hung
+ * in sub_00093B10 (black screen, GitHub issue #1). Short TGIT blobs are
+ * padded with zeros. */
+#define TGIT_MIN_DATA 0x48u
+extern void sub_000C26B0_gen(void);
+void sub_000C26B0(void)
+{
+    uint32_t d, n;
+    if (MEM32(g_esp) != 0x001133ECu) { sub_000C26B0_gen(); return; }
+    d = MEM32(g_edi);
+    n = (d >> 4) & 0x3FFu;
+    if ((d & 0xFFFFC00Fu) != 0x4003u || n >= TGIT_MIN_DATA) { sub_000C26B0_gen(); return; }
+    MEM32(g_edi) = (d & ~0x3FF0u) | (TGIT_MIN_DATA << 4);
+    sub_000C26B0_gen();
+    MEM32(g_edi) = d;
+    if (g_eax)
+        memset((void *)XBOX_PTR(g_eax + 0x14u + n), 0, TGIT_MIN_DATA - n);
+}
+
+/* [tgitcache] sub_000BCCC0 finds an object's script data (the instance's
+ * TGIT chunk, kept as a blob) and keeps the last answer (object 0x286A7C ->
+ * data 0x286A80), cleared only when a level starts. An object freed while a
+ * level loads can leave a new one at the same address, and the cache then
+ * hands back the old object's data. In imported Museum (AI) a
+ * DynamicsObject's init (sub_00025030) stored its rider record in stale
+ * data and its own stayed 0; its messages then used a null record (a crash
+ * at ride start, another on leaving). Before this, Movie Lot hung every
+ * time; with the padding above alone it still did now and then.
+ * The lookup is a few loads, so it is simply done every time. The key is
+ * cleared after it too: three functions (around 0x806CB, 0x82264, 0x84814)
+ * do the same lookup inline against the same cache, and with nothing left
+ * in it they can only hit an entry they just made. */
+extern void sub_000BCCC0_gen(void);
+void sub_000BCCC0(void)
+{
+    MEM32(0x286A7Cu) = 0;
+    sub_000BCCC0_gen();
+    MEM32(0x286A7Cu) = 0;
+}

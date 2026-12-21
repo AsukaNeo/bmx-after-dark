@@ -95,13 +95,11 @@ static const Song DM2_SONGS[] = {
 };
 
 static const AddedLevel AI_LEVELS[] = {
-    /* Museum and the Zoo are left out for now: both crash BMX XXX while
-     * loading (a model's transform reads through a bad node pointer,
-     * sub_000C2280). */
     { "MOVIE", "AI_MOVIE", "MOVIE LOT (AI)" },       { "INDUST", "AI_INDUST", "INDUSTRIAL (AI)" },
     { "CIVIC", "AI_CIVIC", "CIVIC CENTER (AI)" },    { "BRDWLK", "AI_BRDWLK", "BOARDWALK (AI)" },
     { "CANNERY", "AI_CANNERY", "CANNERY (AI)" },     { "HANGER", "AI_HANGER", "AIRFIELD (AI)" },
-    { "TUT", "AI_TUT", "TUTORIAL (AI)" },
+    { "TUT", "AI_TUT", "TUTORIAL (AI)" },            { "MUSEUM", "AI_MUSEUM", "MUSEUM (AI)" },
+    { "ZOO", "AI_ZOO", "ZOO (AI)" },
 };
 
 static const AddedLevel DM2_LEVELS[] = {

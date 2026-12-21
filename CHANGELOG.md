@@ -3,6 +3,18 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/bmx-after-dark/releases)
 page has the zips.
 
+## Unreleased
+
+- **No more black screen after Movie Lot.** Going back to the level select
+  from Movie Lot (Aggressive Inline) froze on a black screen
+  ([#1](https://github.com/AsukaNeo/bmx-after-dark/issues/1)). Two engine
+  bugs that only the imported levels trigger caused it: a lookup that could
+  return a deleted object's data, and a fixed-size name copied into data too
+  short to hold it. Both are fixed. Industrial's occasional crash as a ride
+  starts hasn't come back in testing since, but its cause wasn't pinned down.
+- **Museum and Zoo** from Aggressive Inline now work, so the setup adds
+  them too: run it again to get them. That makes 19 imported levels.
+
 ## 1.0.0
 
 - **Vulkan is the new default renderer.** It needs a little less of the CPU
