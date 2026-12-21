@@ -771,3 +771,20 @@ void sub_000BCCC0(void)
     sub_000BCCC0_gen();
     MEM32(0x286A7Cu) = 0;
 }
+
+/* [gp] The Gameplay tab's per-frame parts. sub_00018E60 is the music's
+ * update, run once a frame on the game's thread in every mode: Hide HUD and
+ * the music's every soundtrack and shuffle (hud.c, music.c) run just before
+ * it. */
+#include "hud.h"
+#include "music.h"
+
+extern void sub_00018E60_gen(void);
+void sub_00018E60(void)
+{
+    uint32_t a = g_eax, c = g_ecx, d = g_edx;
+    bad_hud_frame();
+    bad_music_frame();
+    g_eax = a; g_ecx = c; g_edx = d;
+    sub_00018E60_gen();
+}

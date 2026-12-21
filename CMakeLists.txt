@@ -24,6 +24,9 @@ file(GLOB RECOMP_GEN_SOURCES CONFIGURE_DEPENDS "src/recomp/gen/*.c")
 
 add_executable(${PROJECT_NAME} WIN32
     src/main.c
+    src/gameplay.c
+    src/music.c
+    src/hud.c
     src/recomp_manual.c          # hand-written replacements for game functions
     src/game_check.c             # is this the supported default.xbe?
     src/game_import.c            # first-run setup from a disc image or folder

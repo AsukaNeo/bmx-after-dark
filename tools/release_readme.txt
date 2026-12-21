@@ -30,10 +30,11 @@ FIRST START
 
 EXTRA LEVELS AND MUSIC (BETA)
   Give the setup your own Aggressive Inline and Dave Mirra Freestyle BMX 2
-  and their levels join the level select, after BMX XXX's own eight: 7 from
-  Aggressive Inline (Museum and Zoo crash it for now) and 10 from Dave
-  Mirra 2. Their songs join the music as
-  two more soundtracks. Either game on its own works too. Untick a game and
+  and their levels join the level select, after BMX XXX's own eight: 9 from
+  Aggressive Inline and 10 from Dave Mirra 2. Their songs join the music as
+  two more soundtracks, and with Every soundtrack on (Settings > Gameplay,
+  on by default) they play in turn with BMX XXX's own. Either game on its
+  own works too. Untick a game and
   press Build again to take its extras out.
 
   The extra levels are free rides: no clock, no challenges. They work because
@@ -55,8 +56,8 @@ WHAT'S DIFFERENT FROM THE XBOX
 
 SETTINGS
   Settings on the title card, or F10 (Back+Start on the pad) while you play.
-  Six tabs down the left: Display, Graphics, Controls, Mods, System and
-  About. Switch them with Q/E, Tab or the bumpers. The column on the right
+  Seven tabs down the left: Display, Graphics, Controls, Gameplay, Mods,
+  System and About. Switch them with Q/E, Tab or the bumpers. The column on the right
   explains the selected setting.
   - Display mode: Windowed, Borderless or Fullscreen, on the monitor you
     choose. Fullscreen uses the resolution you pick.
@@ -69,12 +70,15 @@ SETTINGS
     filter, HUD and menu upscaling for high render resolutions, Brightness
     and RetroArch shaders.
   - Pause in background (off by default).
+  - The Gameplay tab: Every soundtrack, Shuffle, Song titles (the song and
+    its artist in the corner when one starts) and Hide HUD (F7 as you ride).
 
 CONTROLS
   Any Xbox-style controller works as player 1. Keyboard: Enter = Start,
   Z X C V = A B X Y, WASD to move, arrow keys for the d-pad.
   F10 (or Back+Start on the pad): settings, with Exit to Windows
   Alt+Enter or F11: windowed / full screen          F12: screenshot
+  F7: hide or show the HUD
 
 IF SOMETHING GOES WRONG
   - "not the supported version": only the North American release (version 1)

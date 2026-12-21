@@ -3,6 +3,23 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/bmx-after-dark/releases)
 page has the zips.
 
+## 1.1.0 (2026-12-21)
+
+- **Gameplay tab** in the settings, like Famous Biker 2's and Aggro Royale's:
+  - **Every soundtrack** (on by default): the songs you imported from
+    Aggressive Inline and Dave Mirra 2 play in turn with BMX XXX's own. The
+    game left them switched off.
+  - **Shuffle**: the songs in a random order, each once before any repeats.
+  - **Song titles** (on by default): the song and its artist in the corner
+    for a few seconds when one starts.
+  - **Hide HUD**, or **F7** as you ride, for clean screenshots. The pause
+    menu still shows.
+- **Artists filled in** for three Aggressive Inline songs (I'm a Cloud by Boy
+  Hits Car; Monday Morning and Falling for You by Student Rick), and Paranoid
+  is credited to Ozzy Osbourne, as Dave Mirra 2 credits it. Run the setup
+  again to get them. "An Idea for a Movie" and "Track 13" still show no
+  artist.
+
 ## 1.0.1
 
 - **No more black screen after Movie Lot.** Going back to the level select

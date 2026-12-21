@@ -52,7 +52,7 @@ Give the setup your own *Aggressive Inline* and *Dave Mirra Freestyle BMX 2*, an
 
 - **9 from *Aggressive Inline***: Movie Lot, Industrial, Civic Center, Boardwalk, Cannery, Airfield, Tutorial, Museum, Zoo
 - **10 from *Dave Mirra Freestyle BMX 2***: Woodward, Airport, Cloverleaf, Devils Peak, Galloon, Train Yard, Commercial, Greenville, Swamp Trail, Venice Beach
-- **23 songs**: both games' soundtracks, each as its own custom soundtrack
+- **23 songs**: both games' soundtracks, each as its own custom soundtrack. With **Every soundtrack** on (the Gameplay tab, on by default) they play in turn with BMX XXX's own songs, and the corner card names each song and its artist
 
 They play as free rides. The levels were never designed for *BMX XXX*; they work because the three games share one engine, so expect rough spots. Their level select picture and description are placeholders for now. The same idea runs the other way in [Aggro Royale](https://github.com/AsukaNeo/aggro-royale), which brings these games' levels into *Aggressive Inline*.
 
@@ -89,7 +89,7 @@ You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com
 
 ## Controls
 
-Any Xbox-style controller works as player 1, and so do the DualShock 4 and DualSense, by USB or Bluetooth, with rumble (the settings' Controls tab has the PlayStation pad switch, and the System tab a master volume). On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, the arrow keys for the d-pad. **F10** (or Back+Start) opens the settings, **Alt+Enter** or **F11** switches between windowed and full screen, **F12** takes a screenshot.
+Any Xbox-style controller works as player 1, and so do the DualShock 4 and DualSense, by USB or Bluetooth, with rumble (the settings' Controls tab has the PlayStation pad switch, and the System tab a master volume). On the keyboard: **Enter** = Start, **Z X C V** = A B X Y, **WASD** to move, the arrow keys for the d-pad. **F10** (or Back+Start) opens the settings, **F7** hides or shows the HUD, **Alt+Enter** or **F11** switches between windowed and full screen, **F12** takes a screenshot.
 
 ## Settings
 
@@ -102,6 +102,13 @@ Settings are on the launcher's title card, or **F10** while you play; they are s
 | `unlock_modes` | 1 | every special mode in Extras > Special Modes, switched off |
 | `topless_rider` | 1 | the topless create-a-rider top (Rider Editor, female, Shirts > Almost Nude, change colour), switched on once |
 | `unlock_all` | 0 | every level, rider, bike and movie from a fresh career |
+
+The **Gameplay** tab, saved under `[gameplay]` and never in the game's saves:
+
+- **Every soundtrack** (on by default): the imported songs play as well as BMX XXX's own. Off keeps to the game's own soundtrack, as the original does.
+- **Shuffle**: the songs in a random order, each once before any repeats.
+- **Song titles** (on by default): the song and its artist in the corner for a few seconds when one starts.
+- **Hide HUD**, or **F7** as you ride: no score, meters or trick names, for clean screenshots. The pause menu still shows.
 
 ## More ports
 

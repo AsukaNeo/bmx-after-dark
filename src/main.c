@@ -21,12 +21,15 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
+#include <ctype.h>
 #include <math.h>
 
 /* xboxrecomp runtime headers */
 #include <xbox/xboxrecomp.h>
 #include "game_check.h"
 #include "game_import.h"
+#include "gameplay.h"
+#include "music.h"
 
 /*
  * If xboxrecomp.h is not an umbrella header in your setup, include
@@ -331,7 +334,7 @@ static void bad_mods(void)
 #define ST_MAX_SONGS  84 * 6
 #define ST_MAX_TRACKS 16
 
-typedef struct { char path[MAX_PATH]; WCHAR name[32]; uint32_t ms; } BadSong;
+typedef struct { char path[MAX_PATH]; WCHAR name[32]; uint32_t ms; char title[96], artist[96]; } BadSong;
 typedef struct { WCHAR name[32]; int first, count; } BadTrack;
 
 static BadSong  s_st_song[ST_MAX_SONGS];
@@ -388,7 +391,42 @@ static void bad_add_song(const char *path, const char *title, const char *artist
     s = &s_st_song[s_st_nsongs++];
     snprintf(s->path, sizeof s->path, "%s", path);
     bad_song_name(s->name, title, artist);
+    snprintf(s->title, sizeof s->title, "%s", title);
+    snprintf(s->artist, sizeof s->artist, "%s", artist ? artist : "");
     s->ms = bad_wma_ms(path);
+}
+
+static void bad_to_utf8(const char *in, char *out, size_t n)
+{
+    WCHAR w[128];
+    MultiByteToWideChar(CP_ACP, 0, in, -1, w, 128);
+    w[127] = 0;
+    WideCharToMultiByte(CP_UTF8, 0, w, -1, out, (int)n, NULL, NULL);
+}
+
+/* An imported song's title and artist (UTF-8) from the name the game shows
+ * for it, for the song card (music.c). The game drops what it can't show,
+ * so only letters and digits are matched. 0 if it isn't one of ours. */
+int bad_song_lookup(const char *name, char *title, size_t tn, char *artist, size_t an)
+{
+    int i, j, k;
+    for (i = 0; i < s_st_nsongs; i++) {
+        const WCHAR *w = s_st_song[i].name;
+        for (j = k = 0;; j++, k++) {
+            while (w[j] && !(w[j] < 0x80 && isalnum(w[j])))
+                j++;
+            while (name[k] && !isalnum((unsigned char)name[k]))
+                k++;
+            if (!w[j] || !name[k] || toupper(w[j]) != toupper((unsigned char)name[k]))
+                break;
+        }
+        if (!w[j] && !name[k]) {
+            bad_to_utf8(s_st_song[i].title, title, tn);
+            bad_to_utf8(s_st_song[i].artist, artist, an);
+            return 1;
+        }
+    }
+    return 0;
 }
 
 static char *bad_trim(char *s)
@@ -1079,6 +1117,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     {
         /* [game] skip_intros has to be known before the first logo. */
         extern void xbox_FramebufferSettingsLoad(void);
+        bad_gameplay_init();            /* the Gameplay tab, before its settings load */
         xbox_FramebufferSettingsLoad();
     }
     bad_launcher();
@@ -1204,6 +1243,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     {
         extern void bad_manual_init(void);   /* recomp_manual.c */
         bad_manual_init();
+        bad_music_start();
     }
     /* Step 7: Call the recompiled entry point */
     printf("\nStarting game...\n");
