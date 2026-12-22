@@ -3,6 +3,15 @@
 What changed in each download. The [Releases](https://github.com/AsukaNeo/bmx-after-dark/releases)
 page has the zips.
 
+## 1.1.1 (2026-12-21)
+
+- **Smoother motion with frame generation off.** The game times each frame and
+  moves the world by that amount. On a PC the frames woke a little late and
+  unevenly, so each step was a slightly different size: turns and camera pans
+  juddered, and the game ran about 2.5% fast. The game's frame timer now counts
+  in whole sixtieths of a second, as on the console, so every frame steps the
+  same amount.
+
 ## 1.1.0 (2026-12-21)
 
 - **Gameplay tab** in the settings, like Famous Biker 2's and Aggro Royale's:

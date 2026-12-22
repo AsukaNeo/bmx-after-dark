@@ -788,3 +788,43 @@ void sub_00018E60(void)
     g_eax = a; g_ecx = c; g_edx = d;
     sub_00018E60_gen();
 }
+
+/* [pace] The frame timer (sub_00096150, once a frame) times each frame by
+ * QueryPerformanceCounter (sub_00121B6E, called from 0x0009615A), clamps it
+ * to 16.7..33.3 ms and moves the world by the average of the last eight. On
+ * the console the frame loop wakes right at each vblank, so every frame
+ * reads 16.7 and the step is steady. Here it wakes a millisecond or three
+ * late, unevenly: the short readings clamp to 16.7 and the long ones stay,
+ * so the step wobbled between 16.8 and 17.5 ms from frame to frame (the
+ * camera's turn stepping unevenly, judder with frame generation off) and ran
+ * about 2.5% fast. So that one caller gets a clock that moves in whole
+ * vblanks: the time since its last call rounded to vblank periods (the
+ * frames flip on vblanks, and the wobble is far under half a period). Every
+ * other caller reads the real counter. */
+extern void sub_00121B6E_gen(void);
+void sub_00121B6E(void)
+{
+    static uint64_t s_real_prev, s_frame_clock;
+    uint64_t now, freq, period, n;
+    uint32_t out;
+
+    if (MEM32(g_esp) != 0x0009615Fu) {
+        sub_00121B6E_gen();
+        return;
+    }
+    now = xbox_ReadTimeStampCounter();
+    freq = (uint64_t)MEM32(0x25C2D8u) | ((uint64_t)MEM32(0x25C2DCu) << 32);
+    period = freq / 60u;
+    if (!s_real_prev || !period) {
+        s_frame_clock = now;
+    } else {
+        n = (now - s_real_prev + period / 2) / period;
+        s_frame_clock += (n ? n : 1) * period;
+    }
+    s_real_prev = now;
+    out = MEM32(g_esp + 4);
+    MEM32(out) = (uint32_t)s_frame_clock;
+    MEM32(out + 4) = (uint32_t)(s_frame_clock >> 32);
+    g_eax = 1;
+    g_esp += 8;                           /* ret 4 */
+}
