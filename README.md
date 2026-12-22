@@ -25,7 +25,7 @@
   &nbsp;·&nbsp; <a href="#controls-and-settings">Settings</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
   &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/bmx-after-dark/issues">Report a bug</a>
-  &nbsp;·&nbsp; <a href="#more-ports">More ports</a>
+  &nbsp;·&nbsp; <a href="#more-from-me">More from me</a>
   &nbsp;·&nbsp; <a href="https://ko-fi.com/asukaneo">Support on Ko-fi</a>
 </p>
 
@@ -38,19 +38,25 @@
 
 *BMX XXX* (2002) is Z-Axis's adults-only BMX game, built on the engine of *Dave Mirra Freestyle BMX 2* and *Aggressive Inline*. **BMX After Dark** turns its Xbox code into C and compiles it for a modern PC, so it runs natively, no emulator, with widescreen and higher resolutions on top. If you also own *Aggressive Inline* or *Dave Mirra Freestyle BMX 2*, their levels and music can come along too. Bring your own copies: nothing from any game is included here.
 
-## Status
+## What you get
 
-- ✅ The Hardcore Tour on all eight levels, menus, movies, audio, controller with rumble, keyboard
-- ✅ GPU renderer (Vulkan by default, Direct3D 11 as the fallback) at up to 8x the Xbox resolution, widescreen (16:9, 16:10, 21:9) with a field of view setting
-- ✅ SMAA or FXAA, AMD FSR 1, HUD and menu upscaling, brightness, RetroArch shaders, frame generation
-- ✅ The settings menu shared by every AsukaNeo port, with prompts for Xbox and PlayStation pads or the keyboard
-- ✅ Free ride on any level: hold **Y** while you pick it on the level select (no clock, no challenges)
-- ✅ Every movie and special mode unlocked from the start (modes left off; each can be switched in the ini)
-- 🚧 Extra levels and music from *Aggressive Inline* and *Dave Mirra Freestyle BMX 2* (beta, below)
-- ✅ Saving and loading a career
-- 🚧 In widescreen, the level goal screens are stretched sideways
-- 🚧 Not yet tested by hand: the park editor, multiplayer
-- ⛔ No online play, and none planned
+The Hardcore Tour plays on all eight levels, with menus, movies, audio, rumble
+and career saves.
+
+### Enhancements
+
+- Up to 8x the Xbox resolution, and widescreen (16:9, 16:10, 21:9) with a field of view setting
+- SMAA or FXAA, AMD FSR 1, HUD and menu upscaling, brightness, RetroArch shaders and frame generation
+- Free ride on any level: hold **Y** while you pick it on the level select
+- Every movie and special mode unlocked from the start
+- Extra levels and music from *Aggressive Inline* and *Dave Mirra Freestyle BMX 2* (beta, below)
+
+### In progress and known issues
+
+- In widescreen, the level goal screens are stretched sideways
+- The extra levels have rough spots, and placeholder pictures on the level select
+- Not yet tested by hand: the park editor, multiplayer
+- No online play, and none planned
 
 ## Getting started
 
@@ -101,24 +107,11 @@ You need [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com
 
 `./run.sh <name>` runs the build with its log in `logs/<name>.log` and lists any crashes or missing functions it hit. `tools/debug/` holds the scripts that drive the game for tests, and `tools/levels/` the level converters in Python (the setup's are the same in C).
 
-## More ports
+## More from me
 
-The other Xbox games I've recompiled to run natively on Windows. Each one
-needs your own copy of the game.
-
-| Port | Plays |
-|---|---|
-| [Exonerated](https://github.com/AsukaNeo/Exonerated) | *Deathrow* |
-| [Aggro Royale](https://github.com/AsukaNeo/aggro-royale) | *Aggressive Inline* |
-| [Famous Biker 2](https://github.com/AsukaNeo/famous-biker-2) | *Dave Mirra Freestyle BMX 2* |
-| [AgesGT Offline](https://github.com/AsukaNeo/agesgt-offline) | *Sega GT Online* |
-| [Titanium Legion](https://github.com/AsukaNeo/titanium-legion) | *Steel Battalion* (alpha in progress: the first mission plays) |
-| [IronWing](https://github.com/AsukaNeo/ironwing) | *GunValkyrie* (beta) |
-| [Swords to a Gunfight 2](https://github.com/AsukaNeo/swordstoagunfight2) | *Unreal Championship 2* (beta) |
-
-All of them, new ones included, are listed at
-[github.com/AsukaNeo](https://github.com/AsukaNeo). In the game,
-**Settings > About** has the same links.
+All of my other ports are listed on my [GitHub page](https://github.com/AsukaNeo).
+If you'd like to support them, you can buy me a coffee on
+[Ko-fi](https://ko-fi.com/asukaneo).
 
 ## Credits
 
@@ -133,11 +126,6 @@ All of them, new ones included, are listed at
   *Aggressive Inline* port whose setup and level converters this one shares
 
 Licences and details for all of these are in [NOTICE](NOTICE).
-
-## Support
-
-If you'd like to support this and the other ports, you can buy me a coffee on
-[Ko-fi](https://ko-fi.com/asukaneo).
 
 ## AI assistance
 
