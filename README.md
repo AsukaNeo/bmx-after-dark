@@ -20,8 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AsukaNeo/bmx-after-dark/releases/latest"><b>Download</b></a>
-  &nbsp;·&nbsp; <a href="#getting-started">Getting started</a>
+  <a href="#getting-started">Getting started</a>
   &nbsp;·&nbsp; <a href="#controls-and-settings">Settings</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
   &nbsp;·&nbsp; <a href="https://github.com/AsukaNeo/bmx-after-dark/issues">Report a bug</a>
