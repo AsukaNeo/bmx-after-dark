@@ -44,3 +44,5 @@ build-status.txt
 *.stderr
 # ./run.sh output
 logs/
+# hdpack_match.py thumbnail cache (made from the packs' art)
+tools/_hdcache/

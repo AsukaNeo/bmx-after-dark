@@ -126,6 +126,9 @@ def allow_list(game_exe, setup_exe):
         "bmx_after_dark.exe": game_exe,
         "bad_setup.exe": setup_exe,
         "README.txt": None,                     # generated
+        # Which PS2 (PCSX2) HD pack image replaces each texture: hashes and file
+        # names only, no images; the player brings the packs (texture_packs.cpp).
+        "texture_maps.txt": os.path.join(ROOT, "assets", "texture_maps.txt"),
         "bmxafterdark.ini": None,               # generated
         "licenses/BMXAfterDark-LICENSE.txt": os.path.join(ROOT, "LICENSE"),
         "licenses/BMXAfterDark-NOTICE.txt": os.path.join(ROOT, "NOTICE"),
