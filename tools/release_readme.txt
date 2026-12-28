@@ -56,7 +56,7 @@ WHAT'S DIFFERENT FROM THE XBOX
 
 SETTINGS
   Settings on the title card, or F10 (Back+Start on the pad) while you play.
-  Seven tabs down the left: Display, Graphics, Controls, Gameplay, Mods,
+  Seven tabs across the top: Display, Graphics, Controls, Gameplay, Mods,
   System and About. Switch them with Q/E, Tab or the bumpers. The column on the right
   explains the selected setting.
   - Display mode: Windowed, Borderless or Fullscreen, on the monitor you
