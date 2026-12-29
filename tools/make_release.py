@@ -13,7 +13,8 @@ src/recomp/gen copied in. This script:
   1. configures build-release/ with -DBAD_RELEASE=ON (no search of this
      machine's game folders; see CMakeLists.txt) and builds it;
   2. assembles dist/BMXAfterDark-<version>/ from an allow-list: the game, the
-     setup, a short player README, a default bmxafterdark.ini, the licences;
+     setup, a short player README, the licences (no bmxafterdark.ini: the exe
+     writes one on first start, so unzipping an update never resets settings);
   3. zips it, then checks the zip holds exactly the allow-list, no game files,
      and no piece of any --xbe (the games' own programs) inside either exe.
 
@@ -71,56 +72,6 @@ def shader_files():
     return files
 
 
-DEFAULT_INI = """; BMX After Dark settings. F10 (or Back+Start on a controller) opens the
-; settings menu, which changes these and can save them.
-[display]
-; renderer: vulkan (the default; Direct3D 11 if Vulkan won't start), gpu
-; (Direct3D 11) or software. render_scale (1-8, x 640x480)
-; and widescreen (1 = wider view; aspect 16:9, 16:10 or 21:9) take effect
-; at the next start.
-renderer=vulkan
-render_scale=2
-widescreen=1
-aspect=16:9
-fov=0
-vsync=1
-filter=sharp
-scale=fit
-; mode: windowed, borderless or fullscreen. monitor: \\\\.\\DISPLAY2 and so on,
-; empty for the primary. resolution: WxH for fullscreen, or desktop.
-mode=windowed
-monitor=
-resolution=desktop
-window_scale=2
-fps_counter=0
-; pause_on_focus_loss: 1 stops the game and its sound in the background.
-pause_on_focus_loss=0
-; anisotropy: 0 (the game's own) or 2-16. sharpen: 0 (off) to 100. fxaa: 0 or 1.
-anisotropy=0
-sharpen=0
-fxaa=0
-; frame_gen: off, blend or motion -- extra frames up to your display's refresh rate.
-frame_gen=off
-
-[input]
-rumble=1
-deadzone=0
-
-[game]
-; skip_intros: 1 skips the Z-Axis logo and the intro movie.
-skip_intros=0
-; unlock_movies: every movie in Extras > Movies from the start.
-unlock_movies=1
-; unlock_modes: every special mode in Extras > Special Modes, switched off.
-unlock_modes=1
-; topless_rider: the topless create-a-rider top (Rider Editor, female,
-; Shirts > Almost Nude, change colour), switched on once.
-topless_rider=1
-; unlock_all: 1 = every level, rider, bike and movie from a fresh career.
-unlock_all=0
-"""
-
-
 def runtime_dlls():
     """Published name -> source: Microsoft's Visual C++ runtime, beside the exe.
 
@@ -148,6 +99,8 @@ def allow_list(game_exe, setup_exe):
         "bmx_after_dark.exe": game_exe,
         "bad_setup.exe": setup_exe,
         "README.txt": None,                     # generated
+        # How RecompLauncher sets the game up; the game itself never reads it.
+        "recomplauncher.json": os.path.join(ROOT, "recomplauncher.json"),
         **runtime_dlls(),
         # No vulkan.pipelist: its vertex shaders are translated from the game's own
         # vertex programs. Each player's PC builds its own in shadercache.
@@ -156,7 +109,6 @@ def allow_list(game_exe, setup_exe):
         "texture_maps.txt": os.path.join(ROOT, "assets", "texture_maps.txt"),
         # The HUD and menu textures HUD upscaling redraws: keys only, no images.
         "hud_textures.txt": os.path.join(ROOT, "assets", "hud_textures.txt"),
-        "bmxafterdark.ini": None,               # generated
         "licenses/BMXAfterDark-LICENSE.txt": os.path.join(ROOT, "LICENSE"),
         "licenses/BMXAfterDark-NOTICE.txt": os.path.join(ROOT, "NOTICE"),
         "licenses/xboxrecomp-LICENSE.txt": os.path.join(TOOLKIT, "LICENSE"),
@@ -210,7 +162,7 @@ def verify(zip_path, names, exes, xbes):
         problems.append("zip contents differ from the allow-list: %s" %
                         sorted(set(rel) ^ set(names)))
     for n in rel:
-        if n.lower().endswith(FORBIDDEN_EXT) and n not in SHADER_HEADERS:
+        if n.lower().endswith(FORBIDDEN_EXT) and n not in SHADER_HEADERS and n != "recomplauncher.json":
             problems.append("forbidden file type in zip: " + n)
     if not xbes:
         problems.append("no --xbe given: the exes were not checked for game code")
@@ -285,8 +237,6 @@ def main():
     readme = open(os.path.join(ROOT, "tools", "release_readme.txt"), encoding="utf-8").read()
     with open(os.path.join(stage, "README.txt"), "w", encoding="utf-8", newline="\r\n") as f:
         f.write(readme.replace("{version}", version))
-    with open(os.path.join(stage, "bmxafterdark.ini"), "w", encoding="utf-8", newline="\r\n") as f:
-        f.write(DEFAULT_INI)
 
     zip_path = os.path.join(DIST, name + "-windows-x64.zip")
     if os.path.exists(zip_path):

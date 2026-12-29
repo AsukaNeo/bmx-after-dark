@@ -89,6 +89,7 @@ set(BAD_VERSION_RC "0,0,0,0")
 if(BAD_VERSION MATCHES "([0-9]+)\\.([0-9]+)\\.([0-9]+)")
     set(BAD_VERSION_RC "${CMAKE_MATCH_1},${CMAKE_MATCH_2},${CMAKE_MATCH_3},0")
 endif()
+set(BAD_DEFAULTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/bmx-after-dark-defaults.ini")
 configure_file(src/bmx_after_dark.rc.in ${CMAKE_CURRENT_BINARY_DIR}/bmx_after_dark.rc @ONLY)
 target_sources(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/bmx_after_dark.rc)
 

@@ -756,12 +756,14 @@ static void bad_portable_saves(const char *old_dir)
 }
 
 extern void xbox_LauncherRun(const char *version);
+extern void xbox_LauncherVersion(const char *version);
 extern int xbox_FramebufferWindowGpu(void);
 
 static void bad_launcher(void)
 {
     const char *v = getenv("RECOMP_LAUNCHER");
     int on = v ? strcmp(v, "0") != 0 : !getenv("RECOMP_WATCHDOG_SECS") && !getenv("RECOMP_PAD_LIVE");
+    xbox_LauncherVersion(BAD_VERSION);    /* the About page, with or without the title card */
     if (!on)
         return;
     xbox_LauncherRun(BAD_VERSION);
@@ -1036,6 +1038,63 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
         if ((slash = strrchr(exe_dir, '\\')) != NULL) {
             *slash = 0;
             SetCurrentDirectoryA(exe_dir);
+        }
+    }
+    /* The zip ships no bmxafterdark.ini, so unzipping an update over an
+     * older copy can't reset anyone's settings. The first start writes one
+     * from the defaults linked into the exe (assets/bmx-after-dark-defaults.ini).
+     * bad_setup may have made the file already with only its own keys
+     * ([game] dir); with no [display] section yet, the defaults are written
+     * and those keys put back over them. A full ini is never touched. */
+    {
+        HRSRC res = FindResourceA(NULL, "RECOMP_DEFAULTS", (LPCSTR)RT_RCDATA);
+        HGLOBAL mem = res ? LoadResource(NULL, res) : NULL;
+        const char *src = mem ? (const char *)LockResource(mem) : NULL;
+        DWORD size = src ? SizeofResource(NULL, res) : 0, k, wrote;
+        char ini[MAX_PATH], probe[4];
+        static char kept[32768];
+        DWORD kept_n = 0, disp = CREATE_NEW;
+        GetFullPathNameA("bmxafterdark.ini", MAX_PATH, ini, NULL);
+        if (size && GetFileAttributesA(ini) != INVALID_FILE_ATTRIBUTES &&
+            GetPrivateProfileStringA("display", NULL, "", probe, sizeof probe, ini) == 0) {
+            /* kept: "section\0k=v\0k=v\0\0" per section, then a final \0 */
+            char names[1024], *n;
+            DWORD nn = GetPrivateProfileSectionNamesA(names, sizeof names, ini);
+            for (n = names; nn && *n && kept_n + 2 < sizeof kept; n += strlen(n) + 1) {
+                size_t l = strlen(n) + 1;
+                if (kept_n + l + 2 >= sizeof kept)
+                    break;
+                memcpy(kept + kept_n, n, l);
+                kept_n += l;
+                kept_n += GetPrivateProfileSectionA(n, kept + kept_n,
+                                                    (DWORD)(sizeof kept - kept_n - 2), ini);
+                kept[kept_n++] = 0;
+            }
+            kept[kept_n] = 0;
+            disp = CREATE_ALWAYS;
+        }
+        HANDLE f = size ? CreateFileA(ini, GENERIC_WRITE, 0, NULL, disp,
+                                      FILE_ATTRIBUTE_NORMAL, NULL) : INVALID_HANDLE_VALUE;
+        if (f != INVALID_HANDLE_VALUE) {
+            for (k = 0; k < size; k++) {
+                if (src[k] == '\r')
+                    continue;
+                WriteFile(f, src[k] == '\n' ? "\r\n" : &src[k], src[k] == '\n' ? 2 : 1, &wrote, NULL);
+            }
+            CloseHandle(f);
+            if (kept_n) {
+                char *sec = kept, *kv, *eq;
+                while (*sec) {
+                    for (kv = sec + strlen(sec) + 1; *kv; kv += strlen(kv) + 1) {
+                        if ((eq = strchr(kv, '=')) == NULL)
+                            continue;
+                        *eq = 0;
+                        WritePrivateProfileStringA(sec, kv, eq + 1, ini);
+                        *eq = '=';
+                    }
+                    sec = kv + 1;
+                }
+            }
         }
     }
 #endif
