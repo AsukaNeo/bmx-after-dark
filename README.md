@@ -29,8 +29,8 @@
 </p>
 
 > [!NOTE]
-> Version 1.1. Every level loads and rides at a steady 60 fps. The optional extra
-> levels are still in beta. If you hit something, please
+> The optional extra levels are still in beta. They come from the other two games
+> and were never designed for this one, so expect rough spots. If you hit something, please
 > [open an issue](https://github.com/AsukaNeo/bmx-after-dark/issues).
 
 ## About

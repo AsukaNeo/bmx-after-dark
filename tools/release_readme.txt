@@ -3,7 +3,7 @@ A recompilation of BMX XXX for the original Xbox, running natively on
 Windows.
 https://github.com/AsukaNeo/bmx-after-dark
 
-This is a beta. Every level loads and rides; expect rough edges.
+Every level loads and rides; the added levels have rough edges.
 Report problems at https://github.com/AsukaNeo/bmx-after-dark/issues
 (describe what happened; never attach game files).
 
